@@ -1,0 +1,381 @@
+<!-- {% load static %}
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>E-Commerce Personalizaton</title>
+<meta name="keywords" content="" />
+<meta name="Premium Series" content="" />
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+<script language="javascript">
+	function validate(formObj)
+	{
+	if(formObj.t1.value.length==0)
+	{
+	alert("Please enter customer id");
+	formObj.t1.focus();
+	return false;
+	}
+	
+	return true;
+	}
+
+	</script>
+<style>
+/* body {
+  background-image: url("{% static 'images/back.jpeg' %}");
+} */
+body {
+  background-image: url("{% static 'images/back.jpeg' %}");
+  background-repeat: repeat;
+  background-size: 400px 400px; /* Adjust the tile size here */
+}
+
+
+</style>
+</head>
+<body>
+
+<div id="header">
+	<div id="logo">
+		<h1><span><center><font size="5" color="white"><br/>Customer Segmentation & Personalization for E-Commerce using Cluster Based Recommendation System</font>
+
+</center></span></h1>
+		
+	</div>
+	<div id="menu">
+		<ul>      
+     <li><a href="{% url 'LoadDataset' %}"><font size="2" color="black">Load & Process E-Commerce Data</a></li>
+	 <li><a href="{% url 'TrainModel' %}"><font size="2" color="black">Segmentation using Clustering Algorithm</a></li>
+	 <li><a href="{% url 'Predict' %}"><font size="2" color="black">Personalized Recommendation</a></li>
+	 <li><a href="{% url 'index' %}"><font size="2" color="black">Logout</a></li>
+   </ul>  
+	</div>
+	
+</div>
+
+<div id="wrapper">
+	<div id="page">
+		<div id="content">
+		<div class="flower"><img src="{% static 'images/tra.jpeg' %}" alt="" width="700" height="200" /></center></div>
+			<br/><br/>
+			<div class="flower"><center><h1>
+			<font size="" align="center">
+			Personalized Recommendation Page</font><h1></div>
+			
+		
+			<center><font face="verdana" color="blue">{{ data|safe }}</center></font>
+		<br/>
+			<table align="center">
+			<form name="f1" method="post" action="{% url 'PredictAction' %}" OnSubmit="return validate(this)">
+	{% csrf_token %}
+	<tr><td><font size="3" color="black">Enter&nbsp;Customer&nbsp;ID&nbsp;for&nbsp;Recommendation</td><td><input type="text" name="t1" size="30" /></td></tr>
+
+</td></tr>
+
+</td></tr>
+<tr><td></td><td><input type="submit" value="Submit"></td>
+</td></tr></table>
+</form>
+			</table>
+			</center><br /><div class="post">
+				
+				<div class="entry">
+					
+				</div>
+			</div>
+		</div>
+
+		<div style="clear: both;">&nbsp;</div>
+	</div>
+</div>
+</body>
+</html> -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Personalization</title>
+    <meta name="description" content="Customer Segmentation & Personalization for E-Commerce">
+    <meta name="keywords" content="e-commerce, personalization, recommendation system, clustering">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #4fc3f7;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--secondary-color);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            margin: 0 0.8rem;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-link.active {
+            background: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: block;
+        }
+        
+        .page-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        /* Form Container */
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 0 auto;
+            max-width: 600px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-table {
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .form-table td {
+            padding: 0.5rem 0;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.2);
+        }
+        
+        .submit-btn {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: #3da8d8;
+            transform: translateY(-2px);
+        }
+        
+        /* Alert Messages */
+        .alert-message {
+            padding: 1rem;
+            margin: 1rem auto;
+            border-radius: 4px;
+            font-weight: 500;
+            text-align: center;
+            max-width: 600px;
+            background: rgba(23, 162, 184, 0.2);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-item {
+                margin: 0.3rem 0;
+            }
+            
+            .form-card {
+                padding: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <h1>E-Commerce Personalization System</h1>
+            <p>NeuralCollaborate: Advanced Recommendation Engine</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="{% url 'LoadDataset' %}" class="nav-link">Load & Process Data</a></li>
+                <li class="nav-item"><a href="{% url 'TrainModel' %}" class="nav-link">Predictions</a></li>
+                <li class="nav-item"><a href="{% url 'Predict' %}" class="nav-link active">Personalized Recommendation</a></li>
+                <li class="nav-item"><a href="{% url 'index' %}" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <img src="{% static 'images/tra.jpeg' %}" alt="E-Commerce Personalization" class="hero-image">
+        
+        <h1 class="page-title">Personalized Recommendation Page</h1>
+        
+        {% if data %}
+        <div class="alert-message">
+            {{ data|safe }}
+        </div>
+        {% endif %}
+        
+        <div class="form-card">
+            <form name="f1" method="post" action="{% url 'PredictAction' %}" onsubmit="return validate(this)">
+                {% csrf_token %}
+                <table class="form-table">
+                    <tr>
+                        <td class="form-label">Enter Customer ID for Recommendation:</td>
+                        <td><input type="text" name="t1" class="form-input" placeholder="Customer ID"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><input type="submit" value="Get Recommendations" class="submit-btn"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function validate(formObj) {
+            if(formObj.t1.value.length == 0) {
+                alert("Please enter customer id");
+                formObj.t1.focus();
+                return false;
+            }
+            return true;
+        }
+        
+        // Highlight current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUrl = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentUrl) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
